@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jomvu Kuu BMU - Promoting sustainable fisheries and blue economy." />
+  <title>Jomvu Kuu BMU &mdash; Coastal Community Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand-light: #faf6ef;
+      --sand-warm: #efe6d5;
+      --ocean-deep: #0f3d4c;
+      --ocean-lagoon: #1e6b7b;
+      --sea-foam: #d9ecee;
+      --ink: #17272c;
+      --ink-muted: #4b6067;
+      --gold-accent: #c59b52;
+      --border-soft: #dfd4c2;
+      --radius-card: 16px;
+      --shadow-soft: 0 12px 32px rgba(15, 61, 76, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink); background: var(--sand-light); line-height: 1.65;
+    }
+    h1, h2, h3, .brand-serif {
+      font-family: "Georgia", "Times New Roman", serif; color: var(--ocean-deep);
+      letter-spacing: -0.01em;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold-accent); outline-offset: 2px; border-radius: 4px; }
+
+    /* Navigation */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 246, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .topbar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.65rem;
+      font-weight: 700; font-size: 1.15rem;
+      color: var(--ocean-deep); text-decoration: none;
+    }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; border: 1.5px solid var(--gold-accent);
+      background: #ffffff; padding: 2px;
+      box-shadow: 0 2px 8px rgba(15, 61, 76, 0.1);
+    }
+    .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--ink); text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      padding: 0.25rem 0; border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--ocean-lagoon); border-bottom-color: var(--gold-accent);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 480px;
+      display: flex; align-items: center; overflow: hidden; color: #ffffff;
+      background:
+        radial-gradient(1100px 420px at 12% 115%, rgba(197, 155, 82, 0.55), transparent 62%),
+        radial-gradient(900px 460px at 88% -15%, rgba(217, 236, 238, 0.38), transparent 58%),
+        linear-gradient(158deg, #0f3d4c 0%, #1a5f70 48%, #2c8a95 100%);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto 0 0 0; height: 120px;
+      background: linear-gradient(to bottom, rgba(250, 246, 239, 0), rgba(250, 246, 239, 0.12));
+      pointer-events: none;
+    }
+    .hero-overlay { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 4.25rem 1.5rem; }
+    .hero-kicker {
+      display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px;
+      background: rgba(250, 246, 239, 0.18); border: 1px solid rgba(250, 246, 239, 0.45);
+      font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .hero h1 { color: #ffffff; font-size: clamp(2.1rem, 4.5vw, 3.25rem); line-height: 1.15; margin: 0 0 1rem; max-width: 25ch; }
+    .hero p { font-size: 1.05rem; max-width: 65ch; color: #f4efe6; margin: 0 0 1.65rem; line-height: 1.6; }
+
+    .btn-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.35rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.94rem; border: 1px solid transparent;
+      cursor: pointer; text-decoration: none; transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-primary { background: var(--gold-accent); color: #132227; }
+    .btn-secondary { background: var(--ocean-deep); color: #ffffff; }
+    .btn-outline { background: rgba(255, 255, 255, 0.14); color: #ffffff; border-color: rgba(255, 255, 255, 0.55); }
+
+    /* Sections */
+    .section { max-width: 1200px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    .section-alt { background: var(--sand-warm); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+    section[id] { scroll-margin-top: 100px; }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-soft); padding-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .section-header h2 { margin: 0; font-size: 1.85rem; }
+    .section-header p { margin: 0; color: var(--ink-muted); max-width: 50ch; font-size: 0.95rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.35rem; }
+    .card {
+      background: #ffffff; border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card); padding: 1.5rem; box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column;
+    }
+    .card h3 { margin: 0 0 0.5rem; font-size: 1.12rem; }
+    .card p { margin: 0; font-size: 0.93rem; color: var(--ink-muted); flex-grow: 1; }
+    .card-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ocean-lagoon); background: var(--sea-foam);
+      padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.75rem;
+      align-self: flex-start;
+    }
+    
+    /* Gallery Placeholders */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .gallery-item {
+      background: linear-gradient(135deg, var(--ocean-lagoon), var(--ocean-deep));
+      height: 200px; border-radius: var(--radius-card); display: flex;
+      align-items: center; justify-content: center; color: #fff;
+      font-weight: 600; font-size: 1.2rem; border: 2px solid var(--gold-accent);
+      box-shadow: var(--shadow-soft); position: relative; overflow: hidden;
+    }
+    .gallery-item::before {
+      content: ""; position: absolute; inset: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50" y="50" font-size="40" text-anchor="middle" dominant-baseline="central" opacity="0.2">📸</text></svg>') center/cover;
+    }
+    .gallery-item span { position: relative; z-index: 2; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+    /* Reports List */
+    .report-list { list-style: none; padding: 0; margin: 0; }
+    .report-list li {
+      background: #fff; border: 1px solid var(--border-soft); margin-bottom: 0.75rem;
+      padding: 1rem 1.25rem; border-radius: 10px; display: flex;
+      justify-content: space-between; align-items: center; box-shadow: var(--shadow-soft);
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .report-list a { color: var(--ocean-lagoon); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+    .report-list a:hover { text-decoration: underline; }
+
+    /* Form & Contact */
+    .form-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--ocean-deep); }
+    input:not([type="checkbox"]), select, textarea {
+      width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border-soft);
+      border-radius: 10px; font: inherit; background: var(--sand-light);
+      color: var(--ink); margin-bottom: 0.95rem;
+    }
+    input:not([type="checkbox"]):focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--ocean-lagoon);
+      box-shadow: 0 0 0 3px rgba(30, 107, 123, 0.18);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .contact-list { list-style: none; padding: 0; margin: 0; }
+    .contact-list li { padding: 0.6rem 0; border-bottom: 1px dashed var(--border-soft); font-size: 0.93rem; }
+    .contact-list li:last-child { border-bottom: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+      background: var(--ocean-deep); color: #ffffff; padding: 0.85rem 1.2rem;
+      border-radius: 12px; border-left: 4px solid var(--gold-accent);
+      box-shadow: var(--shadow-soft); opacity: 0; transform: translateY(10px);
+      pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: min(360px, 90vw);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer { background: var(--ocean-deep); color: #e7f0f2; padding: 2.25rem 1.5rem; margin-top: 2rem; }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; display: flex;
+      justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem;
+    }
+    .footer-inner a { color: #e7f0f2; text-decoration: none; border-bottom: 1px solid rgba(231, 240, 242, 0.35); }
+    .footer-inner a:hover { border-bottom-color: var(--gold-accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NSIgZmlsbD0iIzBmM2Q0YyIgLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNmYWY2ZWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkJNVTwvdGV4dD48L3N2Zz4=" alt="Jomvu Kuu BMU Logo" class="brand-logo" />
+        <span class="brand-serif">Jomvu Kuu BMU</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="active">Programmes</a>
+        <a href="#ongoing">Ongoing</a>
+        <a href="#completed">Completed</a>
+        <a href="#events">Events</a>
+        <a href="#empowerment">Empowerment</a>
+        <a href="#conservation">Conservation</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reports">Reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay">
+        <span class="hero-kicker">Jomvu Kuu &middot; Mombasa County</span>
+        <h1>Promoting Sustainable Fisheries &amp; Blue Economy</h1>
+        <p>
+          Jomvu Kuu Beach Management Unit is committed to promoting sustainable fisheries management, environmental conservation and improved livelihoods for fishing communities. Through our 2027 programmes, we aim to empower fishermen, support women and youth, protect marine resources and strengthen community participation in the blue economy.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#about">View Our Programmes</a>
+          <a class="btn btn-outline" href="#events">Upcoming Events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. About Our Programmes / Programmes Offered -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <h2>Programmes Offered by BMU</h2>
+        <p>Our core initiatives for sustainable fisheries and community development.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Fisheries</span>
+          <h3>1. Sustainable Fisheries Management</h3>
+          <p>Promote responsible fishing practices, legal fishing gear, fisheries monitoring and protection of fish breeding grounds.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Environment</span>
+          <h3>2. Marine and Environmental Conservation</h3>
+          <p>Organise beach clean-ups, mangrove restoration, waste management and marine ecosystem protection.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Safety</span>
+          <h3>3. Fishermen Safety and Training</h3>
+          <p>Provide training on boat safety, emergency response, first aid, life jackets and safe fishing practices.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Value Addition</span>
+          <h3>4. Fish Processing and Value Addition</h3>
+          <p>Promote proper fish handling, preservation, storage, processing, packaging and access to markets.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Empowerment</span>
+          <h3>5. Youth and Women Empowerment</h3>
+          <p>Support entrepreneurship, skills development, savings groups and participation in fisheries leadership.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Governance</span>
+          <h3>6. Community Governance and Awareness</h3>
+          <p>Hold community meetings, fisheries awareness campaigns, conflict resolution and transparent BMU leadership activities.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Ongoing Projects -->
+    <section class="section section-alt" id="ongoing">
+      <div class="section-header">
+        <h2>Ongoing Projects</h2>
+        <p>Current initiatives making an impact today.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Water</span>
+          <h3>Clean water points</h3>
+          <p>Six boreholes and a chlorination rota, maintained by trained community caretakers.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Livelihoods</span>
+          <h3>Fisheries cooperative</h3>
+          <p>Shared cold storage, a fair-price auction, and a savings group for boat crews.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Environment</span>
+          <h3>Mangrove restoration</h3>
+          <p>Community nurseries replanting degraded creek edges, with a monitored survival rate.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Completed Projects -->
+    <section class="section" id="completed">
+      <div class="section-header">
+        <h2>Completed Projects</h2>
+        <p>A track record of delivering on our promises.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Infrastructure</span>
+          <h3>Completion of Cold Storage Facility &amp; Management Office</h3>
+          <p>Successfully completed the construction of a cold storage facility and management office through our partnership with KPC.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Environment</span>
+          <h3>Planted 120,000 Mangroves</h3>
+          <p>Successfully planted 120,000 mangrove seedlings to restore the local ecosystem, protect marine breeding grounds, and combat coastal erosion.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Upcoming Events -->
+    <section class="section section-alt" id="events">
+      <div class="section-header">
+        <h2>Upcoming Events</h2>
+        <p>Join us at our next community gatherings.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Feb 2027</span>
+          <h3>Annual General Baraza</h3>
+          <p>Community-wide meeting to review 2026 financials and vote on the 2027 strategic plan.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Mar 2027</span>
+          <h3>Mangrove Planting Day</h3>
+          <p>Volunteer with us to replant 5,000 mangrove seedlings along the degraded creek edges.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Community Empowerment -->
+    <section class="section" id="empowerment">
+      <div class="section-header">
+        <h2>Community Empowerment</h2>
+        <p>Investing in our people for a sustainable future.</p>
+      </div>
+      <div class="grid-3">
+    
+           </article>
+        <article class="card">
+          <span class="card-tag">Women</span>
+          <h3>Women's Savings Groups</h3>
+          <p>Supporting financial literacy and micro-loans for women-led businesses in the fish processing sector.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Environmental Conservation -->
+    <section class="section section-alt" id="conservation">
+      <div class="section-header">
+        <h2>Environmental Conservation</h2>
+        <p>Protecting our marine resources for the next generation.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">Marine</span>
+          <h3>No-Take Zones</h3>
+          <p>Establishing and patrolling protected marine zones to allow fish stocks to replenish.</p>
+        </article>
+        <article class="card">
+          <span class="card-tag">Waste</span>
+          <h3>Beach Clean-ups</h3>
+          <p>Monthly community-led clean-ups to remove plastic pollution and protect marine life.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Project Gallery -->
+    <section class="section" id="gallery">
+      <div class="section-header">
+        <h2>Project Gallery</h2>
+        <p>Moments from the field.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><span>Fisheries Day</span></div>
+        <div class="gallery-item"><span>Mangrove Planting</span></div>
+        <div class="gallery-item"><span>Youth Lab</span></div>
+        <div class="gallery-item"><span>Baraza</span></div>
+      </div>
+    </section>
+
+    <!-- 8. Reports and Updates -->
+    <section class="section section-alt" id="reports">
+      <div class="section-header">
+        <h2>Reports and Updates</h2>
+        <p>Transparency and accountability documents.</p>
+      </div>
+      <ul class="report-list">
+        <li><span>2026 Annual Report</span> <a href="#">Download PDF</a></li>
+        <li><span>Q1 2026 Financial Statement</span> <a href="#">Download PDF</a></li>
+        <li><span>Mangrove Survival Rate Study</span> <a href="#">Download PDF</a></li>
+      </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="join">
+      <div class="section-header">
+        <h2>Volunteer &amp; contact</h2>
+        <p>Tell us what you can offer and we will route it to the right committee.</p>
+      </div>
+
+      <div class="form-panel">
+        <form id="volunteer-form" class="card" novalidate>
+          <label for="f-name">Full name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="ALI MZEE" required />
+
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="ali@gmail.com" required />
+
+          <label for="f-area">Area of interest</label>
+          <select id="f-area" name="area">
+            <option value="fisheries">Fisheries &amp; livelihoods</option>
+            <option value="environment">Mangrove restoration</option>
+            <option value="events">Event volunteering</option>
+          </select>
+
+          <label for="f-message">How would you like to help?</label>
+          <textarea id="f-message" name="message" placeholder="I can offer two Saturday mornings a month&hellip;"></textarea>
+
+          <button class="btn btn-secondary" type="submit">Send request</button>
+        </form>
+
+        <aside class="card">
+          <h3>Reach the committee</h3>
+          <ul class="contact-list">
+            <li><strong>Office:</strong> BMU office, Mombasa</li>
+            <li><strong>Email:</strong> info@jomvukuubmu.org</li>
+            <li><strong>Phone:</strong> +254 757310853</li>
+            <li><strong>Baraza:</strong> 17th of every month, 09:00</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2027</span> Jomvu Kuu BMU. All rights reserved.</span>
+      <span><a href="#about">Programmes</a> &middot; <a href="#reports">Reports</a> &middot; <a href="#join">Contact</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toastEl.classList.remove('show');
+      }, 4000);
+    }
+
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+
+    var form = document.getElementById('volunteer-form');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var name = (form.elements.namedItem('name').value || '').trim();
+      var email = (form.elements.namedItem('email').value || '').trim();
+
+      if (!name) {
+        showToast('Please enter your name.');
+        form.elements.namedItem('name').focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Please enter a valid email address.');
+        form.elements.namedItem('email').focus();
+        return;
+      }
+
+      showToast('Asante, ' + name + ' — your request has been recorded.');
+      form.reset();
+    });
+
+    // Scroll-spy for the navigation structure
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+    var pairs = [];
+    navLinks.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var section = document.getElementById(id);
+      if (section) { pairs.push({ link: link, section: section }); }
+    });
+
+    if (pairs.length && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          pairs.forEach(function (pair) {
+            pair.link.classList.toggle('active', pair.section === entry.target);
+          });
+        });
+      }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+      pairs.forEach(function (pair) { observer.observe(pair.section); });
+    }
+  })();
+  </script>
+</body>
+</html>
